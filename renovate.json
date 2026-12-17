@@ -12,6 +12,22 @@
     "/^stable\\//",
     "/^feature\\//"
   ],
+  "packageRules": [
+    {
+      "description": "Branch beta follows the beta channel of rtmppanel",
+      "matchBaseBranches": ["beta"],
+      "matchDatasources": ["docker"],
+      "matchPackageNames": ["alexanderwagnerdev/rtmppanel"],
+      "allowedVersions": "/^beta$/"
+    },
+    {
+      "description": "Branch own follows the own channel of rtmppanel",
+      "matchBaseBranches": ["own"],
+      "matchDatasources": ["docker"],
+      "matchPackageNames": ["alexanderwagnerdev/rtmppanel"],
+      "allowedVersions": "/^own$/"
+    }
+  ],
   "customManagers": [
     {
       "customType": "regex",
