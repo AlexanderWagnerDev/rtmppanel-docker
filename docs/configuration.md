@@ -47,7 +47,7 @@ The application source is cloned from OpenRTMP during the image build. This bran
 
 ```text
 ARG PANEL_REPO=https://github.com/OpenRTMP/librtmp2-server-panel.git
-ARG PANEL_REF=v0.1.10
+ARG PANEL_REF=v0.1.19
 ```
 
 From the cloned repository root:
