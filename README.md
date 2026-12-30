@@ -82,7 +82,7 @@ See [LICENSE](LICENSE). Upstream components retain their respective licenses.
 
 # RTMPPanel 🎥 (Deutsch)
 
-Branch **own**: OpenRTMP-Server mit RTMPPanel, persistenten Daten und konfigurierbarer Anmeldung. Die Struktur folgt SRTLA-Server und SLSPanel: Compose-Datei, Umgebungsbeispiel, Konfiguration, Fehlerbehebung und Projektlinks.
+Branch **own**: RTMPPanel für einen laufenden OpenRTMP-Server, mit persistenten Daten und konfigurierbarer Anmeldung. Die Struktur folgt SRTLA-Server und SLSPanel: Compose-Datei, Umgebungsbeispiel, Konfiguration, Fehlerbehebung und Projektlinks.
 
 ## 🚀 Schnellstart
 
