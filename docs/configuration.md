@@ -20,8 +20,16 @@ Copy `.env.example` to `.env`, fill in the empty credentials, then run `docker c
 | `PANEL_LANG` | Interface language / Sprache | en |
 | `TZ` | Container timezone / Zeitzone | UTC |
 | `SESSION_COOKIE_SECURE` | Set True behind HTTPS / Bei HTTPS aktivieren | False |
+| `TRUSTED_PROXY_COUNT` | Number of reverse proxies in front of the panel / Anzahl der Reverse Proxys | 0 |
+| `TRUSTED_PROXY_IPS` | Addresses or networks of these proxies / Adressen oder Netze der Proxys | empty |
+| `TRUSTED_PROXY_CLIENT_IP_HEADER` | Header with the client address, if not `X-Forwarded-For` / Header mit der Client-Adresse | empty |
+| `PRIVACY_MODE` | `1` sets `LOG_IP=24` and `KEY_DISPLAY=short` / Datenschutz-Voreinstellung | empty |
+| `LOG_IP` | IP addresses in the log: `full`, `24` (100.100.100.0), `16` (100.100.0.0) / IP-Adressen im Log | full |
+| `KEY_DISPLAY` | Keys on the pages: `full` or `short` / Anzeige der Keys | full |
 
 Reuse the API token from the already-running backend. Generate only the encryption secret for a new panel using `openssl rand -hex 32`. Generate a new API token only when initializing a new backend and configure that same value on both sides. Choose a strong panel password. `.env` is local configuration and must not be committed. `LRTMP2_API_TOKEN` seeds a **new** server database; an existing database keeps its stored token. Use that token for the panel instead of generating another one. Keep `SECRET_KEY` unchanged when reusing the panel database, or stored stream keys cannot be decrypted.
+
+`PRIVACY_MODE`, `LOG_IP` and `KEY_DISPLAY` need a panel version newer than v0.1.20. / Diese drei Einstellungen benötigen eine Panel-Version nach v0.1.20.
 
 Den vorhandenen Backend-API-Token übernehmen. Nur für ein neues Panel den Secret mit `openssl rand -hex 32` erzeugen; einen neuen API-Token nur bei der Initialisierung eines neuen Backends auf beiden Seiten identisch setzen. Ein starkes Passwort wählen. `.env` bleibt lokal. Eine bestehende Server-Datenbank behält ihren Token; diesen auch im Panel verwenden. Den `SECRET_KEY` bei bestehender Panel-Datenbank unverändert lassen, damit gespeicherte Stream-Keys entschlüsselt werden können.
 
