@@ -83,7 +83,7 @@ configured upstream revision:
 
 ```text
 ARG PANEL_REPO=https://github.com/OpenRTMP/librtmp2-server-panel.git
-ARG PANEL_REF=v0.1.20
+ARG PANEL_REF=v0.1.21
 ```
 
 From the cloned repository root:
