@@ -9,6 +9,22 @@ import unittest
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE = Path(os.environ.get('PANEL_SOURCE_DIR', ROOT / '.upstream')).resolve()
 
+# The panel asks the Gunicorn worker that imports it for the worker count.
+IMPORT_CONFIG = """
+import os, sys, types
+
+class Worker:
+    cfg = types.SimpleNamespace(workers=int(os.environ['GUNICORN_WORKERS']))
+
+    def load(self):
+        import config
+
+base = types.ModuleType('gunicorn.workers.base')
+base.Worker = Worker
+sys.modules['gunicorn.workers.base'] = base
+Worker().load()
+"""
+
 
 class ComposeTest(unittest.TestCase):
     def render(self, **overrides):
@@ -30,7 +46,7 @@ class ComposeTest(unittest.TestCase):
         self.assertTrue((SOURCE / 'config.py').is_file(), 'Pinned upstream source must be available')
         env = {'PATH': os.environ['PATH'], 'PYTHONPATH': str(SOURCE)}
         env.update(settings)
-        return subprocess.run(['python3', '-c', 'import config'], env=env, cwd=SOURCE,
+        return subprocess.run(['python3', '-c', IMPORT_CONFIG], env=env, cwd=SOURCE,
                               capture_output=True, text=True)
 
     def test_defaults_pass_real_upstream_startup_validation(self):
@@ -74,6 +90,7 @@ class ComposeTest(unittest.TestCase):
                                     text=True, capture_output=True, check=True)
             args = result.stdout.splitlines()
             self.assertEqual(args[args.index('--workers') + 1], '1')
+            self.assertEqual(args[args.index('--worker-class') + 1], 'gthread')
 
 
 if __name__ == '__main__':
