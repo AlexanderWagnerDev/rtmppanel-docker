@@ -5,7 +5,8 @@
 
 Docker wrapper for the web control panel from OpenRTMP/librtmp2-server-panel.
 
-Branch: **beta** · Server image: `alexanderwagnerdev/rtmp-server:beta` · Panel image: `alexanderwagnerdev/rtmppanel:beta`.
+Branch: **beta** · Server image: `alexanderwagnerdev/rtmp-server:beta` · Panel image:
+`alexanderwagnerdev/rtmppanel:beta`.
 
 ## ✨ Features
 
@@ -16,7 +17,9 @@ Branch: **beta** · Server image: `alexanderwagnerdev/rtmp-server:beta` · Panel
 
 ## 🚀 Quick Start
 
-The [stream-relay-installer](https://github.com/AlexanderWagnerDev/stream-relay-installer/tree/beta) offers guided setup and service management. Docker Engine 20.10+ and Docker Compose v2 are required for the examples. A running OpenRTMP backend and its API token are required.
+The [stream-relay-installer](https://github.com/AlexanderWagnerDev/stream-relay-installer/tree/beta)
+offers guided setup and service management. Docker Engine 20.10+ and Docker Compose v2 are required
+for the examples. A running OpenRTMP backend and its API token are required.
 
 ### Docker Compose
 
@@ -31,11 +34,14 @@ docker compose config --quiet
 docker compose up -d
 ```
 
-Panel: `http://localhost:8001`. Set `LRTMP2_API_URL` to your running backend as reached from the container, and `LRTMP2_STATS_URL` to its browser-reachable base URL (including any custom port).
+Panel: `http://localhost:8001`. Set `LRTMP2_API_URL` to your running backend as reached from the
+container, and `LRTMP2_STATS_URL` to its browser-reachable base URL (including any custom port).
 
 ## 📖 Usage
 
-Create streams in RTMPPanel and copy the provided publish, playback and statistics URLs. Publishing and playback keys may differ. The default application is `live`; freely chosen nginx `/publish/key` URLs do not create streams.
+Create streams in RTMPPanel and copy the provided publish, playback and statistics URLs. Publishing
+and playback keys may differ. The default application is `live`; freely chosen nginx `/publish/key`
+URLs do not create streams.
 
 ```bash
 docker compose ps
@@ -44,17 +50,21 @@ docker compose logs -f rtmppanel
 
 ## 🔌 Ports
 
-| Service | Host | Container | Protocol |
-| --- | --- | --- | --- |
-| RTMP | 1935 | 1935 | TCP |
-| RTMP API | 8090 | 8080 | TCP |
-| RTMPPanel | 8001 | 8000 | TCP |
+| Service   | Host | Container | Protocol |
+| --------- | ---- | --------- | -------- |
+| RTMP      | 1935 | 1935      | TCP      |
+| RTMP API  | 8090 | 8080      | TCP      |
+| RTMPPanel | 8001 | 8000      | TCP      |
 
-Only the panel port is published by this standalone Compose file; backend ports belong to the separately deployed server.
+Only the panel port is published by this standalone Compose file; backend ports belong to the
+separately deployed server.
 
 ## ⚙️ Configuration and storage
 
-See [configuration](docs/configuration.md) for all environment settings, networking, storage and troubleshooting, and [migration](docs/migration.md) for the nginx transition. Copy `.env.example`, reuse the backend token, configure the panel credentials, and keep `.env` and volume backups private. The panel `SECRET_KEY` must stay unchanged across updates.
+See [configuration](docs/configuration.md) for all environment settings, networking, storage and
+troubleshooting, and [migration](docs/migration.md) for the nginx transition. Copy `.env.example`,
+reuse the backend token, configure the panel credentials, and keep `.env` and volume backups
+private. The panel `SECRET_KEY` must stay unchanged across updates.
 
 ## 🔄 Updates
 
@@ -63,7 +73,9 @@ docker compose pull
 docker compose up -d
 ```
 
-Retain the same Compose project name, `.env` and named volumes. Do not combine a Compose deployment with a shell-installer deployment using the same names/ports. `docker compose down -v` deletes stored data.
+Retain the same Compose project name, `.env` and named volumes. Do not combine a Compose deployment
+with a shell-installer deployment using the same names/ports. `docker compose down -v` deletes
+stored data.
 
 ## 📦 Built With / Related Projects
 
@@ -80,24 +92,36 @@ See [LICENSE](LICENSE). Upstream components retain their respective licenses.
 
 ---
 
-# RTMPPanel 🎥 (Deutsch)
+## RTMPPanel 🎥 (Deutsch)
 
-Branch **beta**: RTMPPanel für einen laufenden OpenRTMP-Server, mit persistenten Daten und konfigurierbarer Anmeldung. Die Struktur folgt SRTLA-Server und SLSPanel: Compose-Datei, Umgebungsbeispiel, Konfiguration, Fehlerbehebung und Projektlinks.
+Branch **beta**: RTMPPanel für einen laufenden OpenRTMP-Server, mit persistenten Daten und
+konfigurierbarer Anmeldung. Die Struktur folgt SRTLA-Server und SLSPanel: Compose-Datei,
+Umgebungsbeispiel, Konfiguration, Fehlerbehebung und Projektlinks.
 
-## 🚀 Schnellstart
+### 🚀 Schnellstart
 
-Den oben gezeigten Branch klonen, `.env.example` nach `.env` kopieren und API-Token, festen `SECRET_KEY`, Passwort und öffentliche Domain eintragen. Den vorhandenen Backend-API-Token übernehmen. Nur für ein neues Panel den `SECRET_KEY` mit `openssl rand -hex 32` erzeugen; bei bestehenden Panel-Daten dessen bisherigen Secret behalten. Danach `docker compose config --quiet` und `docker compose up -d` ausführen.
+Den oben gezeigten Branch klonen, `.env.example` nach `.env` kopieren und API-Token, festen
+`SECRET_KEY`, Passwort und öffentliche Domain eintragen. Den vorhandenen Backend-API-Token
+übernehmen. Nur für ein neues Panel den `SECRET_KEY` mit `openssl rand -hex 32` erzeugen; bei
+bestehenden Panel-Daten dessen bisherigen Secret behalten. Danach `docker compose config --quiet`
+und `docker compose up -d` ausführen.
 
-Das einzelne Panel benötigt einen laufenden OpenRTMP-Server. Dessen vom Container erreichbare `LRTMP2_API_URL` und vorhandenen Token in `.env` eintragen; für Browser-Statistiklinks eine öffentlich erreichbare `LRTMP2_STATS_URL` einschließlich eigenem Port setzen.
+Das einzelne Panel benötigt einen laufenden OpenRTMP-Server. Dessen vom Container erreichbare
+`LRTMP2_API_URL` und vorhandenen Token in `.env` eintragen; für Browser-Statistiklinks eine
+öffentlich erreichbare `LRTMP2_STATS_URL` einschließlich eigenem Port setzen.
 
-## 📖 Verwendung und Konfiguration
+### 📖 Verwendung und Konfiguration
 
-Das Panel läuft standardmäßig auf Port **8001**, die RTMP-API auf **8090**, RTMP auf **1935**. Streams im Panel anlegen und die dort angezeigten Sende-, Wiedergabe- und Statistik-URLs verwenden. Sende- und Wiedergabe-Keys können verschieden sein.
+Das Panel läuft standardmäßig auf Port **8001**, die RTMP-API auf **8090**, RTMP auf **1935**.
+Streams im Panel anlegen und die dort angezeigten Sende-, Wiedergabe- und Statistik-URLs verwenden.
+Sende- und Wiedergabe-Keys können verschieden sein.
 
 [Konfiguration und Fehlerbehebung](docs/configuration.md) · [Migration von nginx](docs/migration.md)
 
-Bei Updates `.env`, denselben Compose-Projektnamen, Datenvolumes und den festen `SECRET_KEY` behalten. `docker compose down -v` löscht Daten. Den interaktiven Installer und Compose als getrennte Installationswege behandeln; beim Wechsel Daten ausdrücklich migrieren.
+Bei Updates `.env`, denselben Compose-Projektnamen, Datenvolumes und den festen `SECRET_KEY`
+behalten. `docker compose down -v` löscht Daten. Den interaktiven Installer und Compose als
+getrennte Installationswege behandeln; beim Wechsel Daten ausdrücklich migrieren.
 
-## 📄 Lizenz
+### 📄 Lizenz
 
 Details siehe [LICENSE](LICENSE).
